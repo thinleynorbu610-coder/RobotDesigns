@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+/* "wide" = the 3D scene is framed for landscape (matches the camera logic: aspect >= 1.2) */
+@custom-variant wide (@media (min-aspect-ratio: 6/5));
+/* "short" = landscape phones: wide enough for the desktop layout, but not tall enough for all of it */
+@custom-variant short (@media (max-height: 540px));
+
+/* ── Design tokens ────────────────────────────────────────────────────────────
+   One restrained palette: near-black graphite, cool silver text, a single ice-blue accent. */
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --color-ink: #06070a;
+  --color-ink-2: #0b0d12;
+  --color-panel: #10131a;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-line-strong: rgb(255 255 255 / 0.18);
+  --color-fg: #e9ecf1;
+  --color-muted: #8d95a4;
+  --color-faint: #5d6574;
+  --color-accent: #8fdcff;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--color-ink);
+  color-scheme: dark;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+html.is-locked {
+  overflow: hidden;
+}
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 38%, #151922 0%, rgba(21, 25, 34, 0) 70%),
+    linear-gradient(180deg, #080a0e 0%, var(--color-ink) 100%);
+  background-attachment: fixed;
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection {
+  background: rgb(143 220 255 / 0.3);
+}
+:focus-visible {
+  outline: 1.5px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Section scaffold: a tall section containing one sticky, viewport-high stage. */
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Callout markers: a quiet ring that pulses outward */
+.callout-dot {
+  background: rgb(143 220 255 / 0.18);
+}
+.callout-dot::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid var(--color-accent);
+  animation: callout-pulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+@keyframes callout-pulse {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(2.8); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
